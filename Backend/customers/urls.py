@@ -9,4 +9,6 @@ urlpatterns =[
     path('get_customer', get_customer, name='get_customer'),
     path('show_book', show_book, name='show_book'),
     path('profile', profile, name='profile'),
+    path('customers', customerView.as_view(), name='customers'),
+    path('customerDetailView/<int:id>', customerDetailView.as_view(), name='customerDetailView')
 ]

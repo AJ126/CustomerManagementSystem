@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404, get_list_or_404
 from rest_framework.parsers import MultiPartParser, FormParser
+from rest_framework.views import APIView
 from customers.models import *
 from customers.serializers import *
 
@@ -82,3 +83,45 @@ def profile(request):
             {'message': 'File uploaded successfully', 'data': serializer.data }, 
             status=status.HTTP_201_CREATED
         )
+
+
+class customerView(APIView):
+    def get(self, request):
+        qs = Customer.objects.all()
+        serializer = customCustomerModelSerializer(qs, many = True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def post(self, request):
+        data = request.data
+        serializer = customCustomerModelSerializer(data=data)
+        if serializer.is_valid(raise_exception=True):
+            serializer.save()
+            return Response({'msg': 'Successfully saved data'}, status=status.HTTP_201_CREATED)
+
+class customerDetailView(APIView):
+    def get(self, request, id=None):
+        if id is not None:
+            qs = Customer.objects.get(id=id)
+            serializer = customCustomerModelSerializer(qs)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        else:
+            return Response({'msg':'Id is invalid'}, status=status.HTTP_404_NOT_FOUND)
+
+    def put(self, request, id):
+        qs = Customer.objects.get(id=id)
+        serializer = customCustomerModelSerializer(qs, data=request.data)
+        if serializer.is_valid(raise_exception=True):
+            serializer.save()
+            return Response({'msg':'Updated successfully'}, status=status.HTTP_200_OK)
+
+    def patch(self, request, id):
+        customer = self.get_object(id)
+        serializer = customCustomerModelSerializer(customer, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)
+
+    def delete(self, request, id):
+        qs = Customer.objects.all()
+        qs.delete()
+        return Response({'msg':'deleted successfully'}, status=status.HTTP_200_OK)

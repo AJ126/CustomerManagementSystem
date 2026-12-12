@@ -11,5 +11,7 @@ urlpatterns =[
     path('profile', profile, name='profile'),
     path('customers', customerView.as_view(), name='customers'),
     path('customerDetailView/<int:id>', customerDetailView.as_view(), name='customerDetailView'),
-    path('customerAPI', customerAPI.as_view(), name='customerAPI')
+    path('customerAPI', customerAPI.as_view(), name='customerAPI'),
+    path('customerlistcreateapiview', CustomerListCreateAPIView.as_view(), name='customerlistcreateapiview'),
+    path('customerdetailapiview/<int:pk>', CustomerDetailAPIView.as_view(), name='customerdetailapiview')
 ]

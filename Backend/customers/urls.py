@@ -6,4 +6,5 @@ urlpatterns =[
     path('serializercustomers', show_serializer_data, name='serializercustomers'),
     path('serializerfields', show_serializer_fields, name='serializerfields'),
     path('update_data/<int:id>/', update_data, name='update_data'),
+    path('get_customer', get_customer, name='get_customer'),
 ]

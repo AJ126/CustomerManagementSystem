@@ -2,7 +2,7 @@ from django.shortcuts import render
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, get_list_or_404
 from customers.models import *
 from customers.serializers import *
 
@@ -58,3 +58,9 @@ def update_data(request, id):
         serializer.save()
         return Response(
         {'message': 'Customer updated successfully', 'customer': serializer.data}, status=status.HTTP_200_OK)
+
+@api_view(['GET'])
+def get_customer(request):
+    qs = get_list_or_404(Customer)
+    serializer = customCustomerModelSerializer(qs, many=True)
+    return Response(serializer.data)

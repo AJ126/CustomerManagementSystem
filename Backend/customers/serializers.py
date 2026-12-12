@@ -76,3 +76,21 @@ class fieldOptionSerializer(serializers.Serializer):
         instance.dropdown = validated_data.get('dropdown', instance.dropdown)
         instance.save()  
         return instance
+
+
+# model serializer changes
+class customCustomerModelSerializer(serializers.ModelSerializer):
+    display_name = serializers.SerializerMethodField()
+    class Meta:
+        model = Customer
+        fields = ['id', 'name', 'display_name', 'email', 'phone', 'address', 'is_active']
+        extra_kwargs = {
+            'name': {'required': True, 'max_length': 100},
+            'email': {'required': True},
+            'phone': {'required': True}
+        }
+        # using extra_kwargs we can customize or add validation on fields
+        read_only_fields = ['id', 'created_at']
+
+    def get_display_name(self, obj):
+        return f"Customer: {obj.name}"

@@ -49,6 +49,7 @@ class Book(models.Model):
 # one to one 
 class Profile(models.Model):
     user = models.OneToOneField(User,on_delete=models.CASCADE, related_name='profile')
+    profile_image = models.ImageField(null=True, blank=True)
     phone = models.CharField(max_length=15)
     address = models.CharField(max_length=200)
 

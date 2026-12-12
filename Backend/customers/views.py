@@ -1,8 +1,9 @@
 from django.shortcuts import render
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, parser_classes
 from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404, get_list_or_404
+from rest_framework.parsers import MultiPartParser, FormParser
 from customers.models import *
 from customers.serializers import *
 
@@ -70,3 +71,14 @@ def show_book(request):
     qs = Book.objects.all()
     serializer = BookSerializer(qs, many=True)
     return Response(serializer.data) 
+
+@api_view(['POST'])
+@parser_classes([MultiPartParser, FormParser])
+def profile(request):
+    serializer = ProfileSerializer(data = request.data)
+    if serializer.is_valid(raise_exception=True):
+        serializer.save()
+        return Response(
+            {'message': 'File uploaded successfully', 'data': serializer.data }, 
+            status=status.HTTP_201_CREATED
+        )

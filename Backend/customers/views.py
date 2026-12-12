@@ -64,3 +64,9 @@ def get_customer(request):
     qs = get_list_or_404(Customer)
     serializer = customCustomerModelSerializer(qs, many=True)
     return Response(serializer.data)
+
+@api_view(['GET'])
+def show_book(request):
+    qs = Book.objects.all()
+    serializer = BookSerializer(qs, many=True)
+    return Response(serializer.data) 

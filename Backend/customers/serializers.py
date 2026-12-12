@@ -94,3 +94,27 @@ class customCustomerModelSerializer(serializers.ModelSerializer):
 
     def get_display_name(self, obj):
         return f"Customer: {obj.name}"
+
+class BookSerializer(serializers.ModelSerializer):
+    #author = serializers.PrimaryKeyRelatedField(queryset=Author.objects.all())
+    # 
+    author = serializers.StringRelatedField()
+    class Meta:
+        model = Book
+        fields = '__all__'
+
+class ProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Profile
+        fields = '__all__'
+
+class CourseSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Course
+        fields = '__all__'
+
+class StudentSerializer(serializers.ModelSerializer):
+    courses = CourseSerializer(many=True, read_only=True)
+    class Meta:
+        model = Student
+        fields = '__all__'

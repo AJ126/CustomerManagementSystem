@@ -1,7 +1,7 @@
 from django.db import models
+from django.contrib.auth.models import User
 
 # Create your models here.
-from django.db import models
 
 class Customer(models.Model):
     name = models.CharField(max_length=100)
@@ -29,3 +29,34 @@ class fields_form_serializer_option_show(models.Model):
     dropdown = models.CharField(max_length=5, choices=choices_fields)
     experience = models.IntegerField()
     experience_level = models.CharField()
+
+#one to many using foreign key
+class Author(models.Model):
+    name = models.CharField(max_length=100)
+    info = models.CharField(max_length=100, default="")
+    email = models.EmailField()
+    def __str__(self):
+        return self.name
+
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    price = models.DecimalField(max_digits=8, decimal_places=2)
+    author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name='books')
+    def __str__(self):
+        return self.title
+
+# one to one 
+class Profile(models.Model):
+    user = models.OneToOneField(User,on_delete=models.CASCADE, related_name='profile')
+    phone = models.CharField(max_length=15)
+    address = models.CharField(max_length=200)
+
+
+# Many to Many
+class Course(models.Model):
+    name = models.CharField(max_length=100)
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    courses = models.ManyToManyField(Course, related_name='students')

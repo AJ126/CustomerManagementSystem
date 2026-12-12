@@ -5,6 +5,7 @@ from rest_framework import status
 from django.shortcuts import get_object_or_404, get_list_or_404
 from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.views import APIView
+from rest_framework.generics import GenericAPIView
 from customers.models import *
 from customers.serializers import *
 
@@ -125,3 +126,26 @@ class customerDetailView(APIView):
         qs = Customer.objects.all()
         qs.delete()
         return Response({'msg':'deleted successfully'}, status=status.HTTP_200_OK)
+
+# genericAPIView api
+class customerAPI(GenericAPIView):
+    queryset = Customer.objects.all()
+    serializer_class = customCustomerModelSerializer
+
+    def get(self, request):
+        id = request.query_params.get('id', None)
+        if id is not None:
+            qs = Customer.objects.get(id=id)
+            serializer = customCustomerModelSerializer(qs)
+            return Response(serializer.data)
+        else:
+            qs = self.get_queryset()
+            serializer = customCustomerModelSerializer(qs, many=True)
+            return Response(serializer.data)
+
+    def post(self, request):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+

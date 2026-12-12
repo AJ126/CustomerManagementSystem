@@ -152,5 +152,25 @@ HTTP method handling: Django vs DRF
 					
 		If someone sends a PUT request, DRF automatically returns 405 Method Not Allowed.
 		
+
+Important Serializer properties
+You will frequently use these properties throughout your DRF development.
+			Property							Purpose
+		serializer.data					Returns serialized output
+		serializer.is_valid()			Checks incoming data
+		serializer.validated_data		Returns validated Python data
+		serializer.errors				Returns validation errors
+		serializer.save()				Saves data through the serializer's create() or update() method
 		
-next lesson 8
+SerializerMethodField - Calculate custom output
+	This is a very useful DRF field.
+	SerializerMethodField allows you to calculate a value using a method inside your serializer.
+	Example: Calculate employee experience based on years of experience.
+		
+		
+next lesson 10
+all serilaizer fild issue (get call)
+
+
+
+  

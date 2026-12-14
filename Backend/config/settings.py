@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # Django REST Framework
     "rest_framework",
+    # Swagger documentation
+    'drf_yasg',
     'customers'
 ]
 

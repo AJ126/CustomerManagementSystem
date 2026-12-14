@@ -1,7 +1,18 @@
-from django.urls import path
+from django.urls import path, include
+from rest_framework import routers
 from customers.views import *
 
+# Create a router and register our viewsets with it.
+router = routers.DefaultRouter()
+# Register the viewset with the router
+router.register(r'customerviewset', customerViewset, basename='customerviewset')
+router.register(r'customermodel', customerModelViewset, basename='customermodel')
+router.register(r'customerreadonly', customerReadViewset, basename='customerreadonly')
+router.register(r'customoergenericview', customerGenericViewset, basename='customoergenericview')
+router.register('customercustomactionviewset', CustomerCustomActions, basename='customercustomactionviewset')
+
 urlpatterns =[
+    path('', include(router.urls)),
     path('getcustomers', show_customer, name='getcustomers'),
     path('serializercustomers', show_serializer_data, name='serializercustomers'),
     path('serializerfields', show_serializer_fields, name='serializerfields'),

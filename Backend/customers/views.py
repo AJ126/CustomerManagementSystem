@@ -7,6 +7,8 @@ from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.views import APIView
 from rest_framework import generics
 from rest_framework import mixins
+from rest_framework import viewsets
+from rest_framework.decorators import action
 from customers.models import *
 from customers.serializers import *
 
@@ -197,3 +199,81 @@ class customerlistView(generics.ListCreateAPIView):
 class CustomerDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Customer.objects.all()
     serializer_class = customCustomerModelSerializer
+
+
+# viewsets
+class customerViewset(viewsets.ViewSet):
+    def list(self, request):
+        qs = Customer.objects.all()
+        serializer = customCustomerModelSerializer(qs, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def retrieve(self, request, pk=None):
+        if pk is not None:
+            qs = Customer.objects.get(id=pk)
+            serializer = customCustomerModelSerializer(qs)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+
+# ModelViewset
+class customerModelViewset(viewsets.ModelViewSet):
+    queryset = Customer.objects.all()
+    serializer_class = customCustomerModelSerializer
+
+# customer read only
+class customerReadViewset(viewsets.ReadOnlyModelViewSet):
+    queryset = Customer.objects.all()
+    serializer_class = customCustomerModelSerializer
+
+#genericViewset
+class customerGenericViewset(
+    viewsets.GenericViewSet, 
+    mixins.ListModelMixin, 
+    mixins.CreateModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.UpdateModelMixin,
+    mixins.DestroyModelMixin
+
+):
+    queryset = Customer.objects.all()
+    serializer_class = customCustomerModelSerializer
+
+# activate customer status
+class CustomerCustomActions(viewsets.ModelViewSet):
+    queryset = Customer.objects.all()
+    serializer_class = customCustomerModelSerializer
+
+    # Custom action for activating a customer
+    @action(detail=True, methods=['post'])
+    def activate(self, request, pk=None):
+        customer = self.get_object()
+        customer.is_active = True
+        customer.save()
+        return Response({"message": "Customer activated successfully"}, status=status.HTTP_200_OK)
+
+    # Custom action for inactivating a customer
+    @action(detail=True, methods=['post'])
+    def inactivate(self, request, pk=None):
+        customer = self.get_object()
+        customer.is_active = False
+        customer.save()
+        return Response({"message": "Customer inactivated successfully"}, status=status.HTTP_200_OK)
+
+    
+    # Custom action for activate all customers
+    @action(detail=False, methods=['post'], url_path='active-all')
+    def activateAll(self, request):
+        self.get_queryset().update(is_active=True)
+        return Response({"message": "All customers activated successfully"}, status=status.HTTP_200_OK)
+
+    # Custom action for in activate all customers
+    @action(detail=False, methods=['post'], url_path='inactive-all')
+    def inactivateAll(self, request):
+        self.get_queryset().update(is_active=False)
+        return Response({"message": "All customers deactivated successfully"}, status=status.HTTP_200_OK)
+
+    # Custom action for getting active customers
+    @action(detail=False,methods=['get'])
+    def active_customers(self, request):
+        customers = Customer.objects.filter(is_active=True)
+        serializer = self.get_serializer(customers, many=True)
+        return Response(serializer.data)

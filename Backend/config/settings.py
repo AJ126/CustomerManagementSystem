@@ -144,3 +144,18 @@ REST_FRAMEWORK = {
         'rest_framework.parsers.MultiPartParser',
     ],
 }
+
+
+'''
+When we use django rest routers for viewsets its add slash for url like 
+http://localhost:8000/customerapi/customerviewset/1/ when we hit 
+http://localhost:8000/customerapi/customerviewset/1 its showing page not found error 
+because there is not / at the end of url if you want to stop this behavior then need to 
+add below settigns in settings.py file
+
+router = routers.DefaultRouter(
+    trailing_slash=False
+)
+
+if we want slash the remove it or just add trailing_slash=True instead of False
+'''

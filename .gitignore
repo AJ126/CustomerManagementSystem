@@ -1,58 +1,25 @@
-
-# ===================================
-# PYTHON / DJANGO
-# ===================================
-
+# Python cache files
 __pycache__/
 *.py[cod]
-*.log
+*$py.class
 
-# Virtual environments
+# Django environment
+.env
 venv/
 env/
 .venv/
 akash/
 ENV/
 
-# Django database and generated files
+# Django database
 db.sqlite3
-db.sqlite3-journal
-media/
-staticfiles/
 
-# Environment variables
-.env
-.env.*
-!.env.example
-
-# Python testing
-.pytest_cache/
-.coverage
-htmlcov/
-
-# ===================================
-# ANGULAR / NODE
-# ===================================
-
+# Angular
 node_modules/
-.angular/
 dist/
-coverage/
+.angular/
 
-# Node logs
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
-
-# Environment files
-.env
-.env.*
-!.env.example
-
-# ===================================
-# EDITORS
-# ===================================
-
+# IDE
 .vscode/
 .idea/
 *.sublime-workspace

@@ -13,5 +13,8 @@ urlpatterns =[
     path('customerDetailView/<int:id>', customerDetailView.as_view(), name='customerDetailView'),
     path('customerAPI', customerAPI.as_view(), name='customerAPI'),
     path('customerlistcreateapiview', CustomerListCreateAPIView.as_view(), name='customerlistcreateapiview'),
-    path('customerdetailapiview/<int:pk>', CustomerDetailAPIView.as_view(), name='customerdetailapiview')
+    path('customerdetailapiview/<int:pk>', CustomerDetailAPIView.as_view(), name='customerdetailapiview'),
+    path('customerlist', customerlistView.as_view(), name='customerlistView'),
+    path('customerdetails', CustomerDetailAPIView.as_view(), name='customerdetails')
+
 ]

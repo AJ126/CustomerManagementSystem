@@ -5,7 +5,7 @@ from rest_framework import status
 from django.shortcuts import get_object_or_404, get_list_or_404
 from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.views import APIView
-from rest_framework.generics import GenericAPIView
+from rest_framework import generics
 from rest_framework import mixins
 from customers.models import *
 from customers.serializers import *
@@ -129,7 +129,7 @@ class customerDetailView(APIView):
         return Response({'msg':'deleted successfully'}, status=status.HTTP_200_OK)
 
 # genericAPIView api
-class customerAPI(GenericAPIView):
+class customerAPI(generics.GenericAPIView):
     queryset = Customer.objects.all()
     serializer_class = customCustomerModelSerializer
 
@@ -152,7 +152,7 @@ class customerAPI(GenericAPIView):
 
 # mixin
 
-class CustomerListCreateAPIView(mixins.ListModelMixin, mixins.CreateModelMixin, GenericAPIView):
+class CustomerListCreateAPIView(mixins.ListModelMixin, mixins.CreateModelMixin, generics.GenericAPIView):
     queryset = Customer.objects.all()
     serializer_class = customCustomerModelSerializer
 
@@ -162,7 +162,7 @@ class CustomerListCreateAPIView(mixins.ListModelMixin, mixins.CreateModelMixin, 
     def post(self, request):
         return self.create(request)
 
-class CustomerDetailAPIView(mixins.RetrieveModelMixin, mixins.UpdateModelMixin, mixins.DestroyModelMixin, GenericAPIView):
+class CustomerDetailAPIView(mixins.RetrieveModelMixin, mixins.UpdateModelMixin, mixins.DestroyModelMixin, generics.GenericAPIView):
     queryset = Customer.objects.all()
     serializer_class = customCustomerModelSerializer
 
@@ -177,3 +177,23 @@ class CustomerDetailAPIView(mixins.RetrieveModelMixin, mixins.UpdateModelMixin, 
 
     def delete(self, request, *args, **kwargs):
         return self.destroy(request, *args, **kwargs)
+
+# generic view
+# GET all customers
+# POST create a customer
+class customerlistView(generics.ListCreateAPIView):
+    queryset = Customer.objects.all()
+    serializer_class = customCustomerModelSerializer
+
+    def get_queryset(self):
+        return Customer.objects.filter(is_active=True)
+
+    def perform_create(self, serializer):
+        serializer.save()
+
+# GET one customer
+# PUT/PATCH update a customer
+# DELETE a customer
+class CustomerDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Customer.objects.all()
+    serializer_class = customCustomerModelSerializer

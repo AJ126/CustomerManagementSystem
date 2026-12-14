@@ -1,0 +1,76 @@
+
+# ===================================
+# PYTHON / DJANGO
+# ===================================
+
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environments
+venv/
+env/
+.venv/
+akash/
+ENV/
+
+# Django database and generated files
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ===================================
+# ANGULAR / NODE
+# ===================================
+
+node_modules/
+.angular/
+dist/
+coverage/
+
+# Node logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# ===================================
+# EDITORS
+# ===================================
+
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# ===================================
+# OPERATING SYSTEM
+# ===================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ===================================
+# TEMPORARY / BACKUP
+# ===================================
+
+*.tmp
+*.bak
+*.swp
+*.old

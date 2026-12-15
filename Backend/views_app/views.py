@@ -1,11 +1,12 @@
 from django.shortcuts import render
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, action
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework import generics
 from rest_framework import viewsets
 from rest_framework import filters
+from rest_framework.validators import ValidationError
 from customers.models import *
 from views_app.serializers import *
 
@@ -122,3 +123,64 @@ class CustomerDetailAPIView(generics.RetrieveAPIView):
     queryset = Customer.objects.all()
     serializer_class = customerSerializer
     lookup_field = 'email'
+
+# RetrieveUpdateDestroyAPIView
+class CustomerCustomDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Customer.objects.all()
+    def get_queryset(self):
+        return Customer.objects.filter(created_by=self.request.user)
+    def get_serializer_class(self):
+        if self.request.method == 'GET':
+            return customerSerializer
+        return CustomerWriteSerializer
+    def perform_update(self, serializer):
+        serializer.save(updated_by=self.request.user)
+    def perform_destroy(self, instance):
+        if instance.is_important:
+            raise ValidationError("Important customers cannot be deleted.")
+        instance.delete()
+
+# Different serializers based on user roles
+class CustomerViewSet(viewsets.ModelViewSet):
+    queryset = Customer.objects.all()
+    serializer_class = customerSerializer
+    # Dynamic serializer for custom ViewSet actions
+    @action(detail=True, methods=['post'])
+    def activate(self, request, pk=None):
+        customer = self.get_object()
+        customer.is_active = True
+        customer.save()
+        serializer = self.get_serializer(customer)
+        return Response(serializer.data)
+    # Different serializers based on user roles
+    def get_serializer_class(self):
+        user = self.request.user
+        if user.is_superuser:
+            return CustomerAdminSerializer
+        elif user.is_staff:
+            return CustomerStaffSerializer
+        return CustomerUserSerializer
+
+# perform_create(), perform_update() and perform_destroy()
+class CustomerListCreateAPIView(generics.ListCreateAPIView):
+    queryset = Customer.objects.all()
+    serializer_class = customerSerializer
+
+    # Customize object creation
+    def perform_create(self, serializer):
+        serializer.save(created_by=self.request.user)
+
+    # Customize object updates
+    def perform_update(self, serializer):
+        serializer.save(updated_by=self.request.user)
+
+    # Customize object deletion
+    def perform_destroy(self, instance):
+        if instance.is_important:
+            raise ValidationError("Important customers cannot be deleted.")
+        instance.delete()
+
+    # soft delete
+    def perform_destroy(self, instance):
+        instance.is_deleted = True
+        instance.save(update_fields=['is_deleted'])

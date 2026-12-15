@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from views_app.models import *
 
 # Create your models here.
 
@@ -10,7 +11,9 @@ class Customer(models.Model):
     address = models.TextField()
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    company_id = models.ForeignKey(company, on_delete=models.PROTECT, related_name='customer')
     created_by = models.ForeignKey(User, on_delete=models.PROTECT, related_name='customers')
+    created_by = models.ForeignKey(User, on_delete=models.PROTECT, related_name='updated_customers')
     def __str__(self):
         return self.name
 

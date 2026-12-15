@@ -7,6 +7,8 @@ from rest_framework import generics
 from rest_framework import viewsets
 from rest_framework import filters
 from rest_framework.validators import ValidationError
+from rest_framework import mixins
+from rest_framework import permissions
 from customers.models import *
 from views_app.serializers import *
 
@@ -184,3 +186,31 @@ class CustomerListCreateAPIView(generics.ListCreateAPIView):
     def perform_destroy(self, instance):
         instance.is_deleted = True
         instance.save(update_fields=['is_deleted'])
+
+class CompanyCustomerDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    serializer_class = customerSerializer
+    lookup_url_kwarg = 'customer_id'
+    def get_queryset(self):
+        return Customer.objects.filter(company_id=self.kwargs['company_id'])
+
+# return the activated customer & use this class any other class to get activat customer
+class ActiveCustomerBaseAPIView(generics.GenericAPIView):
+    serializer_class = customerSerializer
+    def get_queryset(self):
+        return Customer.objects.filter(is_active=True)
+
+class ActiveCustomerListAPIView(ActiveCustomerBaseAPIView,mixins.ListModelMixin):
+    def get(self, request, *args, **kwargs):
+        return self.list(request, *args, **kwargs)
+
+# dynamic permission classes
+class CustomerViewSet(viewsets.ModelViewSet):
+    queryset = Customer.objects.all()
+    serializer_class = customerSerializer
+    def get_permissions(self):
+        if self.action in ['create', 'destroy']:
+            permission_classes = [permissions.IsAdminUser]
+        else:
+            permission_classes = [permissions.IsAuthenticated]
+        return [permission() for permission in permission_classes]
+

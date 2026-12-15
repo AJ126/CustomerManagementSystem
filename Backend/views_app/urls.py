@@ -18,4 +18,6 @@ urlpatterns = [
     path('lookupfield/<str:email>', CustomerDetailAPIView.as_view(), name='lookupfield'),
     path('customercustomdetailview/<int:pk>', CustomerCustomDetailAPIView.as_view(), name='customercustomdetailview'),
     path('customeraction', CustomerListCreateAPIView.as_view(), name='customeraction'),
+    path('companies/<int:company_id>/customers/<int:customer_id>/', CompanyCustomerDetailAPIView.as_view()),
+    path('activecustomerlistapiview', ActiveCustomerListAPIView.as_view(), name='activecustomerlistapiview')
 ]

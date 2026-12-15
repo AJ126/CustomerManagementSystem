@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from customers.models import *
+from views_app.models import *
 
 class customerSerializer(serializers.ModelSerializer):
     class Meta:
@@ -31,3 +32,8 @@ class CustomerUserSerializer(serializers.ModelSerializer):
     class Meta:
         model = Customer
         fields = ['name', 'email', 'phone', 'address']
+
+class companySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = company
+        fields = '__all__'

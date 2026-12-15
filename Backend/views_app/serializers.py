@@ -16,3 +16,18 @@ class CustomerWriteSerializer(serializers.ModelSerializer):
     class Meta:
         model = Customer
         fields = ['name', 'email', 'phone', 'address']
+
+class CustomerAdminSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Customer
+        fields = ['name', 'email', 'phone', 'address']
+
+class CustomerStaffSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Customer
+        fields = ['name', 'email', 'phone', 'address']
+
+class CustomerUserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Customer
+        fields = ['name', 'email', 'phone', 'address']

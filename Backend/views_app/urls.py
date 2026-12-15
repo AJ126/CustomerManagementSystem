@@ -15,5 +15,7 @@ urlpatterns = [
     path('customerfitler', CustomerListAPIView.as_view(), name='customerfitler'),
     path('userspecificcustomerlist', UserspecificCustomerView.as_view(), name='userspecificcustomerlist'),
     path('urlparamfiltercustomer/<str:status>', CustomerUrlPattrenFilterView.as_view(), name='urlparamfiltercustomer'),
-    path('lookupfield/<str:email>', CustomerDetailAPIView.as_view(), name='lookupfield')
+    path('lookupfield/<str:email>', CustomerDetailAPIView.as_view(), name='lookupfield'),
+    path('customercustomdetailview/<int:pk>', CustomerCustomDetailAPIView.as_view(), name='customercustomdetailview'),
+    path('customeraction', CustomerListCreateAPIView.as_view(), name='customeraction'),
 ]

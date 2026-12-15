@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'drf_yasg',
     'customers',
     'views_app',
+    'auth_app',
 ]
 
 MIDDLEWARE = [

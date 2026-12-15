@@ -39,7 +39,8 @@ urlpatterns = [
     # ReDoc UI
     path('redoc/',schema_view.with_ui('redoc', cache_timeout=0), name='redoc'),
     path('customerapi/', include('customers.urls')),
-    path('viewapis/', include('views_app.urls'))
+    path('viewapis/', include('views_app.urls')),
+    path('authapi/', include('auth_app.urls'))
 ]
 
 if settings.DEBUG:

@@ -10,6 +10,7 @@ class Customer(models.Model):
     address = models.TextField()
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    created_by = models.ForeignKey(User, on_delete=models.PROTECT, related_name='customers')
     def __str__(self):
         return self.name
 

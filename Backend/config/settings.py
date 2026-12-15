@@ -41,7 +41,8 @@ INSTALLED_APPS = [
     "rest_framework",
     # Swagger documentation
     'drf_yasg',
-    'customers'
+    'customers',
+    'views_app',
 ]
 
 MIDDLEWARE = [
@@ -161,3 +162,8 @@ router = routers.DefaultRouter(
 
 if we want slash the remove it or just add trailing_slash=True instead of False
 '''
+
+REST_FRAMEWORK = {
+    # custom exception for coustomer
+    'EXCEPTION_HANDLER': 'customers.exceptions.custom_exception_handler',
+}

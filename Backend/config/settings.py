@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'views_app',
     'auth_app',
     'filters',
+    'pagination',
 ]
 
 MIDDLEWARE = [

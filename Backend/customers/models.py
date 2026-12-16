@@ -13,7 +13,7 @@ class Customer(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     company_id = models.ForeignKey(company, on_delete=models.PROTECT, related_name='customer')
     created_by = models.ForeignKey(User, on_delete=models.PROTECT, related_name='customers')
-    created_by = models.ForeignKey(User, on_delete=models.PROTECT, related_name='updated_customers')
+    updated_by = models.ForeignKey(User, on_delete=models.PROTECT, related_name='updated_customers')
     def __str__(self):
         return self.name
 

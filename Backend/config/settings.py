@@ -45,7 +45,10 @@ INSTALLED_APPS = [
     #rest framework auth token
     'rest_framework.authtoken',
     # black list the JWT token
-     'rest_framework_simplejwt.token_blacklist',
+    'rest_framework_simplejwt.token_blacklist',
+    # django filter
+	'django_filters',
+
     'customers',
     'views_app',
     'auth_app',
@@ -175,7 +178,7 @@ REST_FRAMEWORK = {
     'EXCEPTION_HANDLER': 'customers.exceptions.custom_exception_handler',
     # authentication settings
     'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        #'rest_framework_simplejwt.authentication.JWTAuthentication',
         # 'rest_framework.authentication.SessionAuthentication',
         # 'rest_framework.authentication.BasicAuthentication',
         # 'rest_framework.authentication.TokenAuthentication'
@@ -184,6 +187,11 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',
     ],
+
+    # Add django filter
+    'DEFAULT_FILTER_BACKENDS': [
+        'django_filters.rest_framework.DjangoFilterBackend',
+    ]
 }
 
 # JWT token config

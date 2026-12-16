@@ -49,7 +49,8 @@ urlpatterns = [
     path('api/jwt-token/verify/', TokenVerifyView.as_view(), name='token_verify'),
     path('customerapi/', include('customers.urls')),
     path('viewapis/', include('views_app.urls')),
-    path('authapi/', include('auth_app.urls'))
+    path('authapi/', include('auth_app.urls')),
+    path('filterapi/', include('filters.urls'))
 ]
 
 if settings.DEBUG:

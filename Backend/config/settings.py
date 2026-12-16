@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+from datetime import timedelta
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -41,6 +42,10 @@ INSTALLED_APPS = [
     "rest_framework",
     # Swagger documentation
     'drf_yasg',
+    #rest framework auth token
+    'rest_framework.authtoken',
+    # black list the JWT token
+     'rest_framework_simplejwt.token_blacklist',
     'customers',
     'views_app',
     'auth_app',
@@ -167,4 +172,24 @@ if we want slash the remove it or just add trailing_slash=True instead of False
 REST_FRAMEWORK = {
     # custom exception for coustomer
     'EXCEPTION_HANDLER': 'customers.exceptions.custom_exception_handler',
+    # authentication settings
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        # 'rest_framework.authentication.SessionAuthentication',
+        # 'rest_framework.authentication.BasicAuthentication',
+        # 'rest_framework.authentication.TokenAuthentication'
+    ],
+    #Add default permission
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}
+
+# JWT token config
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+    'AUTH_HEADER_TYPES': ('Bearer',),
+    'ROTATE_REFRESH_TOKENS': True,
+    'BLACKLIST_AFTER_ROTATION': True,
 }

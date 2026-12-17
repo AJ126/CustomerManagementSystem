@@ -48,12 +48,12 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt.token_blacklist',
     # django filter
 	'django_filters',
-
     'customers',
     'views_app',
     'auth_app',
     'filters',
     'pagination',
+    'relationship',
 ]
 
 MIDDLEWARE = [

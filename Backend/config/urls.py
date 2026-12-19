@@ -53,6 +53,7 @@ urlpatterns = [
     path('filterapi/', include('filters.urls')),
     path('paginationapi/', include('pagination.urls')),
     path('relationapi/', include('relationship.urls')),
+    path('mediaapi', include('mediaApp.urls')),
 ]
 
 if settings.DEBUG:

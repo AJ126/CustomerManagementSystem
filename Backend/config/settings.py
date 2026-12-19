@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'filters',
     'pagination',
     'relationship',
+    'mediaApp',
 ]
 
 MIDDLEWARE = [

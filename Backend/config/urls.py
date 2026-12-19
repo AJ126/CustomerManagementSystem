@@ -51,7 +51,8 @@ urlpatterns = [
     path('viewapis/', include('views_app.urls')),
     path('authapi/', include('auth_app.urls')),
     path('filterapi/', include('filters.urls')),
-    path('paginationapi/', include('pagination.urls'))
+    path('paginationapi/', include('pagination.urls')),
+    path('relationapi/', include('relationship.urls')),
 ]
 
 if settings.DEBUG:

@@ -1,0 +1,55 @@
+{% extends "rest_framework/base.html" %}
+{% block style %}
+    {{ block.super }}
+    <style>
+        /* Main background */
+        body {
+            background-color: #121212 !important;
+            color: #e0e0e0 !important;
+        }
+        /* Main content */
+        .container, .well {
+            background-color: #1e1e1e !important;
+            color: #e0e0e0 !important;
+            border-color: #333 !important;
+        }
+        /* Headings */
+        h1, h2, h3, h4 {
+            color: #ffffff !important;
+        }
+        /* Navbar */
+        .navbar {
+            background-color: #181818 !important;
+            border-color: #333 !important;
+        }
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: #252525 !important;
+        }
+        /* API response */
+        pre, code {
+            background-color: #252525 !important;
+            color: #80cbc4 !important;
+            border-color: #444 !important;
+        }
+        /* Input fields */
+        input, textarea, select, .form-control {
+            background-color: #252525 !important;
+            color: #ffffff !important;
+            border: 1px solid #444 !important;
+        }
+        /* Tables */
+        table {
+            color: #e0e0e0 !important;
+        }
+        /* Links */
+        a {
+            color: #64b5f6 !important;
+        }
+        /* API buttons */
+        .btn-primary {
+            background-color: #1976d2 !important;
+            border-color: #1976d2 !important;
+        }
+    </style>
+{% endblock %}

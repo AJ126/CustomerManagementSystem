@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     'pagination',
     'relationship',
     'mediaApp',
+    'throttling',
 ]
 
 MIDDLEWARE = [
@@ -189,6 +190,17 @@ REST_FRAMEWORK = {
     # Add limit off set pagination
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.LimitOffsetPagination',
     'PAGE_SIZE': 10,
+
+    #throttle changes
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
+    ],
+
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": "10/minute",
+        "user": "1000/day",
+    },
 
 }
 

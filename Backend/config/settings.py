@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     'relationship',
     'mediaApp',
     'throttling',
+    'testing',
 ]
 
 MIDDLEWARE = [

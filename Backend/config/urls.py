@@ -54,7 +54,8 @@ urlpatterns = [
     path('paginationapi/', include('pagination.urls')),
     path('relationapi/', include('relationship.urls')),
     path('mediaapi/', include('mediaApp.urls')),
-    path('throttlingapi/', include('throttling.urls'))
+    path('throttlingapi/', include('throttling.urls')),
+    path('testapi/', include('testing.urls')),
 ]
 
 if settings.DEBUG:

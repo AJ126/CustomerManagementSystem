@@ -144,6 +144,11 @@ MAILERS = {
     },
 }
 
+# media section
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR/'media'
+
+
 # rest framework
 REST_FRAMEWORK = {
     # Renderer Classes
@@ -158,26 +163,10 @@ REST_FRAMEWORK = {
         'rest_framework.parsers.FormParser',
         'rest_framework.parsers.MultiPartParser',
     ],
-}
 
-
-'''
-When we use django rest routers for viewsets its add slash for url like 
-http://localhost:8000/customerapi/customerviewset/1/ when we hit 
-http://localhost:8000/customerapi/customerviewset/1 its showing page not found error 
-because there is not / at the end of url if you want to stop this behavior then need to 
-add below settigns in settings.py file
-
-router = routers.DefaultRouter(
-    trailing_slash=False
-)
-
-if we want slash the remove it or just add trailing_slash=True instead of False
-'''
-
-REST_FRAMEWORK = {
     # custom exception for coustomer
-    'EXCEPTION_HANDLER': 'customers.exceptions.custom_exception_handler',
+     "EXCEPTION_HANDLER": "config.exceptions.custom_exception_handler",
+    #'EXCEPTION_HANDLER': 'customers.exceptions.custom_exception_handler',
     # authentication settings
     'DEFAULT_AUTHENTICATION_CLASSES': [
         #'rest_framework_simplejwt.authentication.JWTAuthentication',
@@ -199,8 +188,24 @@ REST_FRAMEWORK = {
     #'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
     # Add limit off set pagination
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.LimitOffsetPagination',
-	'PAGE_SIZE': 10,
+    'PAGE_SIZE': 10,
+
 }
+
+
+'''
+When we use django rest routers for viewsets its add slash for url like 
+http://localhost:8000/customerapi/customerviewset/1/ when we hit 
+http://localhost:8000/customerapi/customerviewset/1 its showing page not found error 
+because there is not / at the end of url if you want to stop this behavior then need to 
+add below settigns in settings.py file
+
+router = routers.DefaultRouter(
+    trailing_slash=False
+)
+
+if we want slash the remove it or just add trailing_slash=True instead of False
+'''
 
 # JWT token config
 SIMPLE_JWT = {

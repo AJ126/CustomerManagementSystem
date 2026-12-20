@@ -195,11 +195,24 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.AnonRateThrottle",
         "rest_framework.throttling.UserRateThrottle",
+        #"rest_framework.throttling.ScopedRateThrottle",
+        
+        # custom throttle
+         "throttling.throttles.CustomUserThrottle",
     ],
 
     "DEFAULT_THROTTLE_RATES": {
         "anon": "10/minute",
         "user": "1000/day",
+        # below rates for scpose rate throttle
+        # "products": "100/minute",
+        # "search": "10/minute",
+        # "reports": "5/minute",
+
+        # custom throttle
+        "custom_user": "5/minute",
+        #otp throttle
+        "otp": "3/minute",
     },
 
 }

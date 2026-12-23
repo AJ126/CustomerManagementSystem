@@ -1,0 +1,4149 @@
+openapi: 3.0.3
+info:
+  title: Customer Management API
+  version: 1.0.0
+  description: API documentation for managing customers.
+paths:
+  /api/jwt-token/:
+    post:
+      operationId: api_jwt_token_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/jwt-token/refresh/:
+    post:
+      operationId: api_jwt_token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/jwt-token/verify/:
+    post:
+      operationId: api_jwt_token_verify_create
+      description: |-
+        Takes a token and indicates if it is valid.  This view provides no
+        information about a token's fitness for a particular use.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenVerify'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenVerify'
+          description: ''
+  /api/token/:
+    post:
+      operationId: api_token_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AuthToken'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AuthToken'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthToken'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthToken'
+          description: ''
+  /authapi/adminviewpermission:
+    get:
+      operationId: authapi_adminviewpermission_retrieve
+      tags:
+      - authapi
+      responses:
+        '200':
+          description: No response body
+  /authapi/customauthentication:
+    get:
+      operationId: authapi_customauthentication_retrieve
+      tags:
+      - authapi
+      responses:
+        '200':
+          description: No response body
+  /authapi/customerapiview:
+    get:
+      operationId: authapi_customerapiview_retrieve
+      tags:
+      - authapi
+      responses:
+        '200':
+          description: No response body
+  /authapi/customerbasicauthview:
+    get:
+      operationId: authapi_customerbasicauthview_retrieve
+      tags:
+      - authapi
+      security:
+      - basicAuth: []
+      responses:
+        '200':
+          description: No response body
+  /authapi/customerdelete:
+    delete:
+      operationId: authapi_customerdelete_destroy
+      tags:
+      - authapi
+      responses:
+        '204':
+          description: No response body
+  /authapi/customerlist:
+    get:
+      operationId: authapi_customerlist_retrieve
+      tags:
+      - authapi
+      responses:
+        '200':
+          description: No response body
+  /authapi/customerlistwithjwttoken:
+    get:
+      operationId: authapi_customerlistwithjwttoken_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - authapi
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomerList'
+          description: ''
+  /authapi/customerownerview/{id}/:
+    get:
+      operationId: authapi_customerownerview_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - authapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+    put:
+      operationId: authapi_customerownerview_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - authapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customer'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+    patch:
+      operationId: authapi_customerownerview_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - authapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Patchedcustomer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Patchedcustomer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Patchedcustomer'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+    delete:
+      operationId: authapi_customerownerview_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - authapi
+      responses:
+        '204':
+          description: No response body
+  /authapi/customerpermissionview:
+    get:
+      operationId: authapi_customerpermissionview_retrieve
+      tags:
+      - authapi
+      responses:
+        '200':
+          description: No response body
+  /authapi/customertokenview:
+    get:
+      operationId: authapi_customertokenview_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - authapi
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomerList'
+          description: ''
+  /authapi/isauthandreadonlypermission:
+    get:
+      operationId: authapi_isauthandreadonlypermission_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - authapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomerList'
+          description: ''
+    post:
+      operationId: authapi_isauthandreadonlypermission_create
+      tags:
+      - authapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customer'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+  /authapi/logout:
+    post:
+      operationId: authapi_logout_create
+      tags:
+      - authapi
+      responses:
+        '200':
+          description: No response body
+  /authapi/logout/:
+    post:
+      operationId: authapi_logout_create_2
+      tags:
+      - authapi
+      responses:
+        '200':
+          description: No response body
+  /authapi/register:
+    post:
+      operationId: authapi_register_create
+      tags:
+      - authapi
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /customerapi/customerAPI:
+    get:
+      operationId: customerapi_customerAPI_retrieve
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    post:
+      operationId: customerapi_customerAPI_create
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+  /customerapi/customerDetailView/{id}:
+    get:
+      operationId: customerapi_customerDetailView_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: customerapi_customerDetailView_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: customerapi_customerDetailView_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: customerapi_customerDetailView_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '204':
+          description: No response body
+  /customerapi/customercustomactionviewset/:
+    get:
+      operationId: customerapi_customercustomactionviewset_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomCustomerModelList'
+          description: ''
+    post:
+      operationId: customerapi_customercustomactionviewset_create
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+  /customerapi/customercustomactionviewset/{id}/:
+    get:
+      operationId: customerapi_customercustomactionviewset_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    put:
+      operationId: customerapi_customercustomactionviewset_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    patch:
+      operationId: customerapi_customercustomactionviewset_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    delete:
+      operationId: customerapi_customercustomactionviewset_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '204':
+          description: No response body
+  /customerapi/customercustomactionviewset/{id}/activate/:
+    post:
+      operationId: customerapi_customercustomactionviewset_activate_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+  /customerapi/customercustomactionviewset/{id}/inactivate/:
+    post:
+      operationId: customerapi_customercustomactionviewset_inactivate_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+  /customerapi/customercustomactionviewset/active-all/:
+    post:
+      operationId: customerapi_customercustomactionviewset_active_all_create
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+  /customerapi/customercustomactionviewset/active_customers/:
+    get:
+      operationId: customerapi_customercustomactionviewset_active_customers_retrieve
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+  /customerapi/customercustomactionviewset/inactive-all/:
+    post:
+      operationId: customerapi_customercustomactionviewset_inactive_all_create
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+  /customerapi/customerdetailapiview/{id}:
+    get:
+      operationId: customerapi_customerdetailapiview_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    put:
+      operationId: customerapi_customerdetailapiview_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    patch:
+      operationId: customerapi_customerdetailapiview_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    delete:
+      operationId: customerapi_customerdetailapiview_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '204':
+          description: No response body
+  /customerapi/customerdetails:
+    get:
+      operationId: customerapi_customerdetails_retrieve
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    put:
+      operationId: customerapi_customerdetails_update
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    patch:
+      operationId: customerapi_customerdetails_partial_update
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    delete:
+      operationId: customerapi_customerdetails_destroy
+      tags:
+      - customerapi
+      responses:
+        '204':
+          description: No response body
+  /customerapi/customerlist:
+    get:
+      operationId: customerapi_customerlist_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomCustomerModelList'
+          description: ''
+    post:
+      operationId: customerapi_customerlist_create
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+  /customerapi/customerlistcreateapiview:
+    get:
+      operationId: customerapi_customerlistcreateapiview_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomCustomerModelList'
+          description: ''
+    post:
+      operationId: customerapi_customerlistcreateapiview_create
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+  /customerapi/customermodel/:
+    get:
+      operationId: customerapi_customermodel_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomCustomerModelList'
+          description: ''
+    post:
+      operationId: customerapi_customermodel_create
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+  /customerapi/customermodel/{id}/:
+    get:
+      operationId: customerapi_customermodel_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    put:
+      operationId: customerapi_customermodel_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    patch:
+      operationId: customerapi_customermodel_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    delete:
+      operationId: customerapi_customermodel_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '204':
+          description: No response body
+  /customerapi/customerreadonly/:
+    get:
+      operationId: customerapi_customerreadonly_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomCustomerModelList'
+          description: ''
+  /customerapi/customerreadonly/{id}/:
+    get:
+      operationId: customerapi_customerreadonly_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+  /customerapi/customers:
+    get:
+      operationId: customerapi_customers_retrieve
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: customerapi_customers_create
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+  /customerapi/customerviewset/:
+    get:
+      operationId: customerapi_customerviewset_retrieve
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+  /customerapi/customerviewset/{id}/:
+    get:
+      operationId: customerapi_customerviewset_retrieve_2
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+  /customerapi/customoergenericview/:
+    get:
+      operationId: customerapi_customoergenericview_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomCustomerModelList'
+          description: ''
+    post:
+      operationId: customerapi_customoergenericview_create
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+  /customerapi/customoergenericview/{id}/:
+    get:
+      operationId: customerapi_customoergenericview_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    put:
+      operationId: customerapi_customoergenericview_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customCustomerModel'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    patch:
+      operationId: customerapi_customoergenericview_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedcustomCustomerModel'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customCustomerModel'
+          description: ''
+    delete:
+      operationId: customerapi_customoergenericview_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '204':
+          description: No response body
+  /customerapi/get_customer:
+    get:
+      operationId: customerapi_get_customer_retrieve
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+  /customerapi/getcustomers:
+    get:
+      operationId: customerapi_getcustomers_retrieve
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+  /customerapi/profile:
+    post:
+      operationId: customerapi_profile_create
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+  /customerapi/serializercustomers:
+    get:
+      operationId: customerapi_serializercustomers_retrieve
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: customerapi_serializercustomers_create
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+  /customerapi/serializerfields:
+    get:
+      operationId: customerapi_serializerfields_retrieve
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: customerapi_serializerfields_create
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+  /customerapi/show_book:
+    get:
+      operationId: customerapi_show_book_retrieve
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+  /customerapi/update_data/{id}/:
+    put:
+      operationId: customerapi_update_data_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - customerapi
+      responses:
+        '200':
+          description: No response body
+  /filterapi/customerlist:
+    get:
+      operationId: filterapi_customerlist_list
+      parameters:
+      - in: query
+        name: city
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - filterapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatednewCustomerList'
+          description: ''
+  /filterapi/customersort:
+    get:
+      operationId: filterapi_customersort_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      tags:
+      - filterapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatednewCustomerList'
+          description: ''
+  /filterapi/infos:
+    get:
+      operationId: filterapi_infos_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - filterapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedinfoList'
+          description: ''
+  /filterapi/infoswithdjangofilter:
+    get:
+      operationId: filterapi_infoswithdjangofilter_list
+      parameters:
+      - in: query
+        name: address
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - A
+          - I
+          - P
+        description: |-
+          * `A` - Active
+          * `I` - Inactive
+          * `P` - Pending
+      tags:
+      - filterapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedinfoList'
+          description: ''
+  /filterapi/searchcustomer:
+    get:
+      operationId: filterapi_searchcustomer_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - filterapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatednewCustomerList'
+          description: ''
+  /mediaapi/uploaddocument:
+    post:
+      operationId: mediaapi_uploaddocument_create
+      tags:
+      - mediaapi
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Document'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Document'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+  /mediaapi/uploadfiles:
+    post:
+      operationId: mediaapi_uploadfiles_create
+      tags:
+      - mediaapi
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MultipleFileUpload'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MultipleFileUpload'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MultipleFileUpload'
+          description: ''
+  /paginationapi/cursorpagination:
+    get:
+      operationId: paginationapi_cursorpagination_list
+      parameters:
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      tags:
+      - paginationapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatednewCustomerList'
+          description: ''
+  /paginationapi/custompagination:
+    get:
+      operationId: paginationapi_custompagination_list
+      tags:
+      - paginationapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatednewCustomerList'
+          description: ''
+  /paginationapi/limitoffsetpagination:
+    get:
+      operationId: paginationapi_limitoffsetpagination_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - paginationapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatednewCustomerList'
+          description: ''
+  /paginationapi/numberpagination:
+    get:
+      operationId: paginationapi_numberpagination_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - paginationapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatednewCustomerList'
+          description: ''
+  /relationapi/courselist:
+    get:
+      operationId: relationapi_courselist_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - relationapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCourseList'
+          description: ''
+  /relationapi/createcustomer:
+    post:
+      operationId: relationapi_createcustomer_create
+      tags:
+      - relationapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerNested'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomerNested'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomerNested'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerNested'
+          description: ''
+  /relationapi/customer/{id}/order:
+    get:
+      operationId: relationapi_customer_order_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - relationapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderUpdate'
+          description: ''
+    put:
+      operationId: relationapi_customer_order_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - relationapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OrderUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OrderUpdate'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderUpdate'
+          description: ''
+    patch:
+      operationId: relationapi_customer_order_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - relationapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOrderUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOrderUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOrderUpdate'
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderUpdate'
+          description: ''
+    delete:
+      operationId: relationapi_customer_order_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - relationapi
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /relationapi/customer/{id}/update:
+    put:
+      operationId: relationapi_customer_update_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - relationapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerNested'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomerNested'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomerNested'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerNested'
+          description: ''
+    patch:
+      operationId: relationapi_customer_update_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - relationapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerNested'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerNested'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerNested'
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerNested'
+          description: ''
+  /relationapi/customercreate:
+    post:
+      operationId: relationapi_customercreate_create
+      tags:
+      - relationapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomerCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomerCreate'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerCreate'
+          description: ''
+  /relationapi/customerdetails:
+    get:
+      operationId: relationapi_customerdetails_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - relationapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCustomerComplexList'
+          description: ''
+  /relationapi/customerlist:
+    get:
+      operationId: relationapi_customerlist_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - relationapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCustomerList'
+          description: ''
+  /relationapi/nestedCourse:
+    get:
+      operationId: relationapi_nestedCourse_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - relationapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCourseNestedList'
+          description: ''
+  /relationapi/nesteorderview:
+    get:
+      operationId: relationapi_nesteorderview_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - relationapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOrderNestedList'
+          description: ''
+  /relationapi/orderdetails:
+    get:
+      operationId: relationapi_orderdetails_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - relationapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOrderDetailList'
+          description: ''
+  /relationapi/orderlist:
+    get:
+      operationId: relationapi_orderlist_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - relationapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOrderList'
+          description: ''
+  /relationapi/placeorder:
+    post:
+      operationId: relationapi_placeorder_create
+      tags:
+      - relationapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Order'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Order'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Order'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          description: ''
+  /testapi/customers:
+    get:
+      operationId: testapi_customers_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - testapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCustomerSerialzierList'
+          description: ''
+    post:
+      operationId: testapi_customers_create
+      tags:
+      - testapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerSerialzier'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomerSerialzier'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomerSerialzier'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerSerialzier'
+          description: ''
+  /testapi/updatecustomer/{id}/:
+    get:
+      operationId: testapi_updatecustomer_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - testapi
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerSerialzier'
+          description: ''
+    put:
+      operationId: testapi_updatecustomer_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - testapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerSerialzier'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomerSerialzier'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomerSerialzier'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerSerialzier'
+          description: ''
+    patch:
+      operationId: testapi_updatecustomer_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - testapi
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerSerialzier'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerSerialzier'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerSerialzier'
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerSerialzier'
+          description: ''
+    delete:
+      operationId: testapi_updatecustomer_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - testapi
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /throttlingapi/otpthrottle:
+    post:
+      operationId: throttlingapi_otpthrottle_create
+      tags:
+      - throttlingapi
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /throttlingapi/search:
+    get:
+      operationId: throttlingapi_search_retrieve
+      tags:
+      - throttlingapi
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /throttlingapi/subscription:
+    get:
+      operationId: throttlingapi_subscription_retrieve
+      tags:
+      - throttlingapi
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /throttlingapi/thorttle:
+    get:
+      operationId: throttlingapi_thorttle_retrieve
+      tags:
+      - throttlingapi
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /viewapis/activecustomerlistapiview:
+    get:
+      operationId: viewapis_activecustomerlistapiview_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomerList'
+          description: ''
+  /viewapis/companies/{company_id}/customers/{customer_id}/:
+    get:
+      operationId: viewapis_companies_customers_retrieve
+      parameters:
+      - in: path
+        name: company_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: customer_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+    put:
+      operationId: viewapis_companies_customers_update
+      parameters:
+      - in: path
+        name: company_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: customer_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - viewapis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customer'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+    patch:
+      operationId: viewapis_companies_customers_partial_update
+      parameters:
+      - in: path
+        name: company_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: customer_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - viewapis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Patchedcustomer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Patchedcustomer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Patchedcustomer'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+    delete:
+      operationId: viewapis_companies_customers_destroy
+      parameters:
+      - in: path
+        name: company_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: customer_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - viewapis
+      responses:
+        '204':
+          description: No response body
+  /viewapis/customeraction:
+    get:
+      operationId: viewapis_customeraction_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomerList'
+          description: ''
+    post:
+      operationId: viewapis_customeraction_create
+      tags:
+      - viewapis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customer'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+  /viewapis/customerapiview:
+    get:
+      operationId: viewapis_customerapiview_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomerList'
+          description: ''
+  /viewapis/customercustomdetailview/{id}:
+    get:
+      operationId: viewapis_customercustomdetailview_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+    put:
+      operationId: viewapis_customercustomdetailview_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - viewapis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerWrite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomerWrite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomerWrite'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerWrite'
+          description: ''
+    patch:
+      operationId: viewapis_customercustomdetailview_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - viewapis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerWrite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerWrite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerWrite'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerWrite'
+          description: ''
+    delete:
+      operationId: viewapis_customercustomdetailview_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - viewapis
+      responses:
+        '204':
+          description: No response body
+  /viewapis/customerfitler:
+    get:
+      operationId: viewapis_customerfitler_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomerList'
+          description: ''
+  /viewapis/customergenericapiview:
+    get:
+      operationId: viewapis_customergenericapiview_retrieve
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+  /viewapis/customergenericview:
+    get:
+      operationId: viewapis_customergenericview_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomerList'
+          description: ''
+  /viewapis/customerlist:
+    get:
+      operationId: viewapis_customerlist_retrieve
+      tags:
+      - viewapis
+      responses:
+        '200':
+          description: No response body
+  /viewapis/customermodelviewset/:
+    get:
+      operationId: viewapis_customermodelviewset_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomerList'
+          description: ''
+    post:
+      operationId: viewapis_customermodelviewset_create
+      tags:
+      - viewapis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customer'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+  /viewapis/customermodelviewset/{id}/:
+    get:
+      operationId: viewapis_customermodelviewset_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+    put:
+      operationId: viewapis_customermodelviewset_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - viewapis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customer'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+    patch:
+      operationId: viewapis_customermodelviewset_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - viewapis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Patchedcustomer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Patchedcustomer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Patchedcustomer'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+    delete:
+      operationId: viewapis_customermodelviewset_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - viewapis
+      responses:
+        '204':
+          description: No response body
+  /viewapis/customserializerview/:
+    get:
+      operationId: viewapis_customserializerview_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomerList'
+          description: ''
+    post:
+      operationId: viewapis_customserializerview_create
+      tags:
+      - viewapis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customer'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+  /viewapis/customserializerview/{id}/:
+    get:
+      operationId: viewapis_customserializerview_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+    put:
+      operationId: viewapis_customserializerview_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - viewapis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/customer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/customer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/customer'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+    patch:
+      operationId: viewapis_customserializerview_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - viewapis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Patchedcustomer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Patchedcustomer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Patchedcustomer'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+    delete:
+      operationId: viewapis_customserializerview_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this customer.
+        required: true
+      tags:
+      - viewapis
+      responses:
+        '204':
+          description: No response body
+  /viewapis/lookupfield/{email}:
+    get:
+      operationId: viewapis_lookupfield_retrieve
+      parameters:
+      - in: path
+        name: email
+        schema:
+          type: string
+        required: true
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/customer'
+          description: ''
+  /viewapis/urlparamfiltercustomer/{status}:
+    get:
+      operationId: viewapis_urlparamfiltercustomer_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - in: path
+        name: status
+        schema:
+          type: string
+        required: true
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomerList'
+          description: ''
+  /viewapis/userspecificcustomerlist:
+    get:
+      operationId: viewapis_userspecificcustomerlist_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      tags:
+      - viewapis
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedcustomerList'
+          description: ''
+components:
+  schemas:
+    AuthToken:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+        token:
+          type: string
+          readOnly: true
+      required:
+      - password
+      - token
+      - username
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+      required:
+      - id
+      - name
+    Course:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        students:
+          type: array
+          items:
+            type: string
+        name:
+          type: string
+          maxLength: 100
+        slug:
+          nullable: true
+          oneOf:
+          - type: string
+            maxLength: 50
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+      required:
+      - id
+      - name
+      - students
+    CourseNested:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        students:
+          type: array
+          items:
+            $ref: '#/components/schemas/Student'
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        slug:
+          nullable: true
+          oneOf:
+          - type: string
+            maxLength: 50
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+      required:
+      - id
+      - name
+      - students
+    Customer:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        orders:
+          type: array
+          items:
+            $ref: '#/components/schemas/Order'
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        username:
+          type: string
+          nullable: true
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+      required:
+      - email
+      - id
+      - name
+      - orders
+    CustomerComplex:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        orders:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderComplex'
+          readOnly: true
+      required:
+      - email
+      - id
+      - name
+      - orders
+    CustomerCreate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        orders:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderInput'
+      required:
+      - email
+      - id
+      - name
+      - orders
+    CustomerNested:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone_numbers:
+          type: array
+          items:
+            $ref: '#/components/schemas/PhoneNumber'
+      required:
+      - email
+      - id
+      - name
+      - phone_numbers
+    CustomerSerialzier:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        username:
+          type: string
+          nullable: true
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+      required:
+      - email
+      - id
+      - name
+    CustomerWrite:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          maxLength: 15
+        address:
+          type: string
+      required:
+      - address
+      - email
+      - name
+      - phone
+    Document:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 100
+        file:
+          type: string
+          format: uri
+      required:
+      - file
+      - id
+      - title
+    MultipleFileUpload:
+      type: object
+      properties:
+        files:
+          type: array
+          items:
+            type: string
+            format: uri
+      required:
+      - files
+    OldCustomerSerialzier:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        username:
+          type: string
+          nullable: true
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+      required:
+      - email
+      - id
+      - name
+    Order:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        customer:
+          type: string
+          nullable: true
+        product:
+          type: array
+          items:
+            type: string
+        order_number:
+          type: string
+          maxLength: 20
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+      required:
+      - amount
+      - customer
+      - id
+      - order_number
+      - product
+    OrderComplex:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        customer:
+          type: integer
+        order_number:
+          type: string
+          maxLength: 20
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemComplex'
+          readOnly: true
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+      required:
+      - amount
+      - customer
+      - id
+      - items
+      - order_number
+    OrderDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        customer:
+          type: integer
+        order_number:
+          type: string
+          maxLength: 20
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+          readOnly: true
+      required:
+      - amount
+      - customer
+      - id
+      - items
+      - order_number
+    OrderInput:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemInput'
+      required:
+      - items
+    OrderItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          type: integer
+        product_name:
+          type: string
+          readOnly: true
+        quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+      required:
+      - id
+      - product
+      - product_name
+      - unit_price
+    OrderItemComplex:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          allOf:
+          - $ref: '#/components/schemas/Product'
+          readOnly: true
+        quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+      required:
+      - id
+      - product
+      - unit_price
+    OrderItemInput:
+      type: object
+      properties:
+        product:
+          type: integer
+        quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+      required:
+      - product
+    OrderNested:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        customer:
+          $ref: '#/components/schemas/OldCustomerSerialzier'
+        product:
+          type: array
+          items:
+            type: string
+        order_number:
+          type: string
+          maxLength: 20
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+      required:
+      - amount
+      - customer
+      - id
+      - order_number
+      - product
+    OrderUpdate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemInput'
+      required:
+      - id
+      - items
+    PaginatedCourseList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Course'
+    PaginatedCourseNestedList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CourseNested'
+    PaginatedCustomerComplexList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerComplex'
+    PaginatedCustomerList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Customer'
+    PaginatedCustomerSerialzierList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerSerialzier'
+    PaginatedOrderDetailList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderDetail'
+    PaginatedOrderList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Order'
+    PaginatedOrderNestedList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderNested'
+    PaginatedcustomCustomerModelList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/customCustomerModel'
+    PaginatedcustomerList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/customer'
+    PaginatedinfoList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/info'
+    PaginatednewCustomerList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/newCustomer'
+    PatchedCustomerNested:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone_numbers:
+          type: array
+          items:
+            $ref: '#/components/schemas/PhoneNumber'
+    PatchedCustomerSerialzier:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        username:
+          type: string
+          nullable: true
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+    PatchedCustomerWrite:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          maxLength: 15
+        address:
+          type: string
+    PatchedOrderUpdate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemInput'
+    PatchedcustomCustomerModel:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        display_name:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          maxLength: 15
+        address:
+          type: string
+        is_active:
+          type: boolean
+    Patchedcustomer:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          maxLength: 15
+        address:
+          type: string
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        company_id:
+          type: integer
+        created_by:
+          type: integer
+        updated_by:
+          type: integer
+    PhoneNumber:
+      type: object
+      properties:
+        id:
+          type: integer
+        number:
+          type: string
+          maxLength: 15
+        label:
+          type: string
+          maxLength: 30
+      required:
+      - label
+      - number
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        category:
+          allOf:
+          - $ref: '#/components/schemas/Category'
+          readOnly: true
+      required:
+      - category
+      - id
+      - name
+      - price
+    StatusEnum:
+      enum:
+      - A
+      - I
+      - P
+      type: string
+      description: |-
+        * `A` - Active
+        * `I` - Inactive
+        * `P` - Pending
+    Student:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+      required:
+      - id
+      - name
+    TokenObtainPair:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - password
+      - refresh
+      - username
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+    TokenVerify:
+      type: object
+      properties:
+        token:
+          type: string
+          writeOnly: true
+      required:
+      - token
+    customCustomerModel:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        display_name:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          maxLength: 15
+        address:
+          type: string
+        is_active:
+          type: boolean
+      required:
+      - address
+      - display_name
+      - email
+      - id
+      - name
+      - phone
+    customer:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          maxLength: 15
+        address:
+          type: string
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        company_id:
+          type: integer
+        created_by:
+          type: integer
+        updated_by:
+          type: integer
+      required:
+      - address
+      - company_id
+      - created_at
+      - created_by
+      - email
+      - id
+      - name
+      - phone
+      - updated_by
+    info:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        address:
+          type: string
+        phone:
+          type: string
+          maxLength: 15
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        created_by:
+          type: integer
+        updated_by:
+          type: integer
+      required:
+      - address
+      - created_by
+      - email
+      - id
+      - name
+      - phone
+      - updated_by
+    newCustomer:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        city:
+          type: string
+          maxLength: 100
+        status:
+          type: string
+          maxLength: 20
+        age:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+      required:
+      - age
+      - city
+      - email
+      - id
+      - name
+      - status
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"

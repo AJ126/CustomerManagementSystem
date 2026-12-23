@@ -48,6 +48,9 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt.token_blacklist',
     # django filter
 	'django_filters',
+    'drf_spectacular',
+    # django debug toolbar
+    'debug_toolbar',
     'customers',
     'views_app',
     'auth_app',
@@ -57,9 +60,12 @@ INSTALLED_APPS = [
     'mediaApp',
     'throttling',
     'testing',
+    'API_performance',
 ]
 
 MIDDLEWARE = [
+    #django debug toolbar
+    "debug_toolbar.middleware.DebugToolbarMiddleware",
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -216,6 +222,9 @@ REST_FRAMEWORK = {
         "otp": "3/minute",
     },
 
+    # openAPI
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+
 }
 
 
@@ -241,3 +250,16 @@ SIMPLE_JWT = {
     'ROTATE_REFRESH_TOKENS': True,
     'BLACKLIST_AFTER_ROTATION': True,
 }
+
+# open API settings
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Customer Management API',
+    'DESCRIPTION': 'API documentation for managing customers.',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+}
+
+# Configure Internal IPs for django debug toolbar
+INTERNAL_IPS = [
+    "127.0.0.1",
+]

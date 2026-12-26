@@ -63,7 +63,8 @@ urlpatterns = [
     path('mediaapi/', include('mediaApp.urls')),
     path('throttlingapi/', include('throttling.urls')),
     path('testapi/', include('testing.urls')),
-    path('api/', include('API_performance.urls'))
+    path('api/', include('API_performance.urls')),
+    path('ormapi/', include('ORM_advance.urls'))
 ]+ debug_toolbar_urls()
 
 if settings.DEBUG:

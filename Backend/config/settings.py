@@ -61,6 +61,7 @@ INSTALLED_APPS = [
     'throttling',
     'testing',
     'API_performance',
+    'ORM_advance',
 ]
 
 MIDDLEWARE = [
@@ -263,3 +264,6 @@ SPECTACULAR_SETTINGS = {
 INTERNAL_IPS = [
     "127.0.0.1",
 ]
+
+# Entript communication for secure data like login
+SECURE_SSL_REDIRECT = True

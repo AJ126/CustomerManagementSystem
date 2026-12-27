@@ -63,6 +63,7 @@ INSTALLED_APPS = [
     'API_performance',
     'ORM_advance',
     'caching_app',
+    'api_versioning',
 ]
 
 MIDDLEWARE = [

@@ -64,7 +64,8 @@ urlpatterns = [
     path('throttlingapi/', include('throttling.urls')),
     path('testapi/', include('testing.urls')),
     path('api/', include('API_performance.urls')),
-    path('ormapi/', include('ORM_advance.urls'))
+    path('ormapi/', include('ORM_advance.urls')),
+    path('cacheapi/', include('caching_app.urls'))
 ]+ debug_toolbar_urls()
 
 if settings.DEBUG:

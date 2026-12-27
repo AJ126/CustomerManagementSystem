@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     'testing',
     'API_performance',
     'ORM_advance',
+    'caching_app',
 ]
 
 MIDDLEWARE = [
@@ -266,4 +267,22 @@ INTERNAL_IPS = [
 ]
 
 # Entript communication for secure data like login
-SECURE_SSL_REDIRECT = True
+# SECURE_SSL_REDIRECT = True # for production
+# SECURE_PROXY_SSL_HEADER = (
+#     "HTTP_X_FORWARDED_PROTO",
+#     "https"
+# )
+
+SECURE_SSL_REDIRECT = False # for development
+SESSION_COOKIE_SECURE = False # for development
+CSRF_COOKIE_SECURE = False # for development
+
+# cache settings
+# LocMemCache used for local memory cache
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "shopsphere-cache",
+        "TIMEOUT": 300,
+    }
+}

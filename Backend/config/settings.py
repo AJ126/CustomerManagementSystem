@@ -76,6 +76,12 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    # customer middlweware
+    "core.middleware.SimpleMiddleware",
+    "core.middleware.RequestTimingMiddleware",
+    "core.middleware.CustomHeaderMiddleware",
+    "core.middleware.RequestIDMiddleware",
+    "core.middleware.MaintenanceMiddleware",
 ]
 
 ROOT_URLCONF = 'config.urls'

@@ -1,0 +1,9 @@
+from rest_framework import generics
+from rest_framework.permissions import AllowAny
+from .serializers import *
+from api_versioning.models import *
+
+class v2ShowProducts(generics.ListAPIView):
+    queryset = TestProduct.objects.all()
+    serializer_class = ProductSerializerV2
+    permission_classes = [AllowAny]
